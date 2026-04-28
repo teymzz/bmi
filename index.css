@@ -1,0 +1,123 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(33, 32, 56);
+    color: white;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.input-wrapper {
+    font-family: calibri;
+    display: inline-flex;
+    flex-direction: column;
+    width: 90%;
+    gap: 1em;
+    .desc{
+        font-size:  12px;
+        color: rgb(172, 164, 164);
+        .asterisk{
+            color: red;
+        }
+    }
+}
+.input-pane{
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    .input-area{
+        display: flex;
+        flex-direction: column;
+        border: solid 2px red;
+        padding: 6px;
+        gap: .5em;
+
+        input{
+            width: 100%;
+            background-color: transparent;
+            outline: none;
+            border: none;
+            color: white;
+        }
+
+        input#userAge {
+            border-right: none;
+        }
+
+        .primary{
+        
+            display: flex;
+
+            input {
+                padding: 10px;
+                border: solid 1px rgb(75, 74, 83);
+            }
+            input:nth-child(1){
+                width: 50px;
+            }
+            input:nth-child(2){
+                width: 100%;
+            }
+
+        }
+
+        .sub{
+            display: flex;
+            gap: .5em;
+            input.height {
+                padding: 10px;
+                width : 200px;
+                border: solid 1px rgb(75, 74, 83);
+            }
+            button{
+                width: 100%;
+            }
+        }
+        button{
+            border: none;
+            background-color: red;
+            cursor: pointer;
+            color: white;
+            padding: 10px;
+        }
+        button:active{
+            background-color: rgb(177, 0, 0);
+        }
+    }
+    .bmi-screen {
+        display: none;
+    }
+    .bmi-screen:has(.response:not(:empty)){
+        display: flex;
+        flex-direction: column;
+        background-color: #c91d1d;
+        padding: 10px;
+        border-radius: 2px;
+        font-family: calibri;
+        .bmi-info {
+            color: #fbb3b3;
+            background-color: #a50606;
+            border-radius: 10px;
+            span:first-child{
+                display: inline-block;
+                border-right: solid 2px #b80d0d;
+                width: fit-content;
+                padding: 7px 5px;
+            }
+        }
+        .bmi-guide {
+
+        }
+    }
+}
+
+@media (min-width: 1000px){
+    .input-wrapper{
+        width: 400px;
+    }
+}
